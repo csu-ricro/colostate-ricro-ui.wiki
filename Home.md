@@ -6,4 +6,3 @@ or
 ```
 yarn add ricro-app-template 
 ```
-- [ ] test
