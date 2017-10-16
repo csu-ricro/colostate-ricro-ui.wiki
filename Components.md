@@ -1,3 +1,5 @@
+[Go to top]: #
+
 # Library Components
 Library components are exported when published to NPM and are accessible to other packages that they are imported to.
 
@@ -28,6 +30,7 @@ ReactDOM.render(
 
 registerServiceWorker();
 ```
+[Go to top]
 
 ## Dashboard
 Dashboard is a wrapper for the [MUI Card](https://material-ui-next.com/demos/cards/) component that is branded to CSU.
@@ -63,6 +66,7 @@ class DashboardEx extends Component {
   }
 }
 ```
+[Go to top]
 
 ## Dialog
 Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dialog/) component that is branded to CSU.
@@ -116,9 +120,12 @@ class UserAccount extends Component {
   }
 }
 ```
+[Go to top]
 
 ## LoadMore :construction:
 LoadMore is a horizontal loading bar that takes advantage of [MUI's LinearProgress](https://material-ui-next.com/demos/progress/#linear). This is currently in development.
+
+[Go to top]
 
 ## Login
 Login is an extension of the [MUI List](https://material-ui-next.com/demos/lists/) component that will trigger a login event and prompt the user to login into CSU's Shibboleth if they're not already. It also allows the user to view their account information and logout of the app. Note: to completely logout of Shibboleth the user must completely close their browser session. This component leverages Redux. The `/redux/Login` version is exported in the NPM package instead of just the raw component.
@@ -142,6 +149,7 @@ class LoginEx extends Component {
   }
 }
 ```
+[Go to top]
 
 ## Snackbar
 ## UserAccountSettings
