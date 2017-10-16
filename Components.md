@@ -71,7 +71,7 @@ Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dial
 |------------------|:------:|:---------:|--------------|
 | classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
 | onRequestClose   | func   | ✓        | Function passthrough for [MUI Dialog](https://material-ui-next.com/demos/dialog/) to close the dialog when a close request is sent |
-| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default _false_ |
+| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: _false_ |
 | dialogActions    | node   | 🗙        | Dialog Actions for [MUI Dialog](https://material-ui-next.com/demos/dialog/). |
 
 ### Example
@@ -96,7 +96,6 @@ class UserAccount extends Component {
     });
   }
   render() {
-    const classes = this.props.classes;
     return (
       <div>
         <ListItem button onClick={this.handleOpenClick}>
@@ -122,6 +121,28 @@ class UserAccount extends Component {
 LoadMore is a horizontal loading bar that takes advantage of [MUI's LinearProgress](https://material-ui-next.com/demos/progress/#linear). This is currently in development.
 
 ## Login
+Login is an extension of the [MUI List](https://material-ui-next.com/demos/lists/) component that will trigger a login event and prompt the user to login into CSU's Shibboleth if they're not already. It also allows the user to view their account information and logout of the app. Note: to completely logout of Shibboleth the user must completely close their browser session. This component leverages Redux. The `/redux/Login` version is exported in the NPM package instead of just the raw component.
+
+| Prop             | Type   | Required  | Description  |
+|------------------|:------:|:---------:|--------------|
+| classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
+| user             | object | 🗙        | User object retrieved from the API. |
+| height           | string | 🗙        | Overrides the height of the container the Login component. The string must match the expression `/^[0-9]+(em|ex|ch|rem|vw|vh|vmin|vmax|%|cm|mm|in|px|pt|pc)$/g`. Default: _null_ |
+
+### Example
+```jsx
+import React, {Component} from 'react';
+import {Login} from 'ricro-app-template';
+
+class LoginEx extends Component {
+  render() {
+    return (
+      <Login height='64px'/>
+    );
+  }
+}
+```
+
 ## Snackbar
 ## UserAccountSettings
 
