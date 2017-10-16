@@ -46,8 +46,17 @@ import {Dashboard} from 'ricro-app-template';
 
 class DashboardEx extends Component {
   render() {
+    const actions = [
+      <Button onClick={this.onDialogClose} color="primary" key={0}>
+        Disagree
+      </Button>,
+      <Button onClick={this.onDialogClose} color="primary" raised key={1}>
+        Agree
+      </Button>,
+    ];
+
     return (
-      <Dashboard title='Example Dashboard'>
+      <Dashboard title='Example Dashboard' cardActions={actions}>
         ...
       </Dashboard>
     );
@@ -109,9 +118,11 @@ class UserAccount extends Component {
 }
 ```
 
-## Snackbar
-## LoadMore
+## LoadMore :construction:
+LoadMore is a horizontal loading bar that takes advantage of [MUI's LinearProgress](https://material-ui-next.com/demos/progress/#linear). This is currently in development.
+
 ## Login
+## Snackbar
 ## UserAccountSettings
 
 # Core Components
