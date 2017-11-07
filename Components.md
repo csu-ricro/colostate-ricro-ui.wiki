@@ -34,6 +34,7 @@ ReactDOM.render(
 registerServiceWorker();
 ```
 [Go to top]
+***
 
 ## Dashboard
 **`1.1.1`**
@@ -71,6 +72,7 @@ class DashboardEx extends Component {
 }
 ```
 [Go to top]
+***
 
 ## Dialog
 **`1.1.1`**
@@ -128,11 +130,13 @@ class UserAccount extends Component {
 }
 ```
 [Go to top]
+***
 
 ## LoadMore :construction:
 LoadMore is a horizontal loading bar that takes advantage of [MUI's LinearProgress](https://material-ui-next.com/demos/progress/#linear). This is currently in development.
 
 [Go to top]
+***
 
 ## Login
 **`1.1.1`**
@@ -160,6 +164,7 @@ class LoginEx extends Component {
 }
 ```
 [Go to top]
+***
 
 ## Snackbar
 **`1.1.1`**
@@ -172,25 +177,62 @@ Snackbar is an extension of the [MUI Snackbar](https://material-ui-next.com/demo
 | message          | string | ✓        | Message to be displayed in the snackbar |
 | open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
 | type             | oneOf  | 🗙        | `['default', 'error', 'success', 'info', 'warning']` Controls the default look and feel of the snackbar for some common message types |
-| autoHideDuration | number | 🗙        | Length of time in miliseconds it takes to automatically close the snackbar. A value of `0` will disable the autohide. Default: `6e3` |
+| autoHideDuration | number | 🗙        | Length of time in milliseconds it takes to automatically close the snackbar. A value of `0` will disable the autohide. Default: `6e3` |
 | snackbarProps    | object | 🗙        | Add additional [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) props |
 | noIcon           | bool   | 🗙        | Disable the icon for type classes |
-| transition       | node   | 🗙        | Uses [MUI Slide](https://material-ui-next.com/api/slide/) by default (`<Slide direction='up' />`).  |
+| transition       | node   | 🗙        | Uses [MUI Slide](https://material-ui-next.com/api/slide/) by default (`<Slide direction='up' />`). If `slideProps` is set then it will apply those props to MUI's `<Slide/>` and ignore this prop. |
+| slideProps       | object | 🗙        | Props for [MUI Slide](https://material-ui-next.com/api/slide/). If this is set then MUI's `<Slide/>` is used for the transition and the `transition` prop is ignored. |
 
 ### Example
 ```jsx
 import React, {Component} from 'react';
-import {Login} from 'ricro-app-template';
+import Button from 'material-ui/Button';
+import {Snackbar as CsuSnackbar} from 'ricro-app-template';
 
-class LoginEx extends Component {
+class SnackbarEx extends Component {
+  state = {
+    snackbarsOpen: false,
+  }
+  onRequestOpen = () => {
+    this.setState({
+      snackbarOpen: true,
+    });
+  }
+  onRequestClose = () => {
+    this.setState({
+      snackbarOpen: false,
+    });
+  }
   render() {
     return (
-      <Login height='64px'/>
+      <div>
+        <Button
+          onClick={this.onRequestOpen}
+          raised
+          >
+          error
+        </Button>
+        <CsuSnackbar
+          open={this.state.snackbarOpen}
+          message='Error snackbar'
+          onRequestClose={this.onRequestClose}
+          type='error'
+          autoHideDuration={3e3}
+          slideProps={{direction: 'left'}}
+          snackbarProps={{
+            anchorOrigin:{
+              vertical: 'bottom',
+              horizontal: 'right',
+            }}
+          }
+          />
+      </div>
     );
   }
 }
 ```
 [Go to top]
+***
 
 ## UserAccountSettings
 
