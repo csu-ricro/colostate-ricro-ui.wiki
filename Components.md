@@ -194,14 +194,10 @@ class SnackbarEx extends Component {
     snackbarsOpen: false,
   }
   onRequestOpen = () => {
-    this.setState({
-      snackbarOpen: true,
-    });
+    this.setState({snackbarOpen: true});
   }
   onRequestClose = () => {
-    this.setState({
-      snackbarOpen: false,
-    });
+    this.setState({snackbarOpen: false});
   }
   render() {
     return (
