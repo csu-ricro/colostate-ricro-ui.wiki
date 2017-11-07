@@ -4,6 +4,7 @@
 Library components are exported when published to NPM and are accessible to other packages that they are imported to.
 
 ## App
+**`1.1.1`**
 App is the main entry point for the template. This contains the Redux provider and Material-UI (MUI) theme wrappers. It also contains the wrapper that holds the CSU branded header and footer. Recommended to be the top-level component and used within index.js.
 
 | Prop             | Type   | Required  | Description  |
@@ -12,6 +13,8 @@ App is the main entry point for the template. This contains the Redux provider a
 | reducers         | func   | 🗙        | This will allow for adding custom reducers to the Redux provider |
 | reduxMiddleware  | func   | 🗙        | Customize the Redux Middleware options |
 | theme            | object | 🗙        | Override the default theme. See [[Configuration]] for required object chains |
+| header           | node   | 🗙        | Overrides the default header with another Node object |
+| noGutters        | bool   | 🗙        | Removes all padding from mainContent |
 
 ### Example
 ```jsx
@@ -33,6 +36,7 @@ registerServiceWorker();
 [Go to top]
 
 ## Dashboard
+**`1.1.1`**
 Dashboard is a wrapper for the [MUI Card](https://material-ui-next.com/demos/cards/) component that is branded to CSU.
 
 | Prop             | Type   | Required  | Description  |
@@ -40,7 +44,7 @@ Dashboard is a wrapper for the [MUI Card](https://material-ui-next.com/demos/car
 | classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
 | title            | string | ✓        | Title of the dashboard. |
 | cardActions      | node   | 🗙        | Card Actions to append to the bottom of the card. See [MUI Card](https://material-ui-next.com/demos/cards/) for examples. |
-| alignCARight     | bool   | 🗙        | Align the Card Actions to the right of the container. Default: _false_ |
+| alignCARight     | bool   | 🗙        | Align the Card Actions to the right of the container. Default: `false` |
 
 ### Example
 ```jsx
@@ -69,14 +73,17 @@ class DashboardEx extends Component {
 [Go to top]
 
 ## Dialog
+**`1.1.1`**
 Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dialog/) component that is branded to CSU.
 
 | Prop             | Type   | Required  | Description  |
 |------------------|:------:|:---------:|--------------|
 | classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
 | onRequestClose   | func   | ✓        | Function passthrough for [MUI Dialog](https://material-ui-next.com/demos/dialog/) to close the dialog when a close request is sent |
-| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: _false_ |
-| dialogActions    | node   | 🗙        | Dialog Actions for [MUI Dialog](https://material-ui-next.com/demos/dialog/). |
+| title            | string | 🗙        | Title of the dialog |
+| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
+| dialogActions    | node   | 🗙        | Dialog Actions for [MUI Dialog](https://material-ui-next.com/demos/dialog/) |
+| muiDialogProps   | object | 🗙        | Add [MUI Dialog](https://material-ui-next.com/demos/dialog/) props |
 
 ### Example
 ```jsx
@@ -109,7 +116,7 @@ class UserAccount extends Component {
           <ListItemText inset primary='Account Settings' />
         </ListItem>
         <Dialog
-          title="Account Settings"
+          title='Account Settings'
           onRequestClose={this.handleRequestClose}
           open={this.state.open}
           >
@@ -128,13 +135,16 @@ LoadMore is a horizontal loading bar that takes advantage of [MUI's LinearProgre
 [Go to top]
 
 ## Login
-Login is an extension of the [MUI List](https://material-ui-next.com/demos/lists/) component that will trigger a login event and prompt the user to login into CSU's Shibboleth if they're not already. It also allows the user to view their account information and logout of the app. Note: to completely logout of Shibboleth the user must completely close their browser session. This component leverages Redux. The `/redux/Login` version is exported in the NPM package instead of just the raw component.
+**`1.1.1`**
+Login is an extension of the [MUI List](https://material-ui-next.com/demos/lists/) component that will trigger a login event and prompt the user to login into CSU's Shibboleth if they're not already. It also allows the user to view their account information and logout of the app. Note: to completely logout of Shibboleth the user must completely close their browser session. This component leverages Redux. The `/redux/Login` version is exported in the NPM package instead of just the raw component so that it can access teh Redux store.
 
 | Prop             | Type   | Required  | Description  |
 |------------------|:------:|:---------:|--------------|
-| classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
+| classes          | object | ✓        | Required styling for the component. Handled by `withStyles` from MUI within the class. |
+| api              | object | ✓        | API object containing auth location and API location |
+| autoLogin        | bool   | 🗙        | Automatically prompt the user to login to Shibboleth if they aren't. This will redirect them to the Shibboleth login if no Shibboleth session exists |
 | user             | object | 🗙        | User object retrieved from the API. |
-| height           | string | 🗙        | Overrides the height of the container the Login component. The string must match the expression `/^[0-9]+(em|ex|ch|rem|vw|vh|vmin|vmax|%|cm|mm|in|px|pt|pc)$/g`. Default: _null_ |
+| height           | string | 🗙        | Overrides the height of the container the Login component. The string must match the expression `/^[0-9]+(em|ex|ch|rem|vw|vh|vmin|vmax|%|cm|mm|in|px|pt|pc)$/g`. Default: `null` |
 
 ### Example
 ```jsx
