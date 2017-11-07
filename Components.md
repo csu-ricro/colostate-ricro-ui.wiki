@@ -174,7 +174,8 @@ Snackbar is an extension of the [MUI Snackbar](https://material-ui-next.com/demo
 | type             | oneOf  | 🗙        | `['default', 'error', 'success', 'info', 'warning']` Controls the default look and feel of the snackbar for some common message types |
 | autoHideDuration | number | 🗙        | Length of time in miliseconds it takes to automatically close the snackbar. A value of `0` will disable the autohide. Default: `6e3` |
 | snackbarProps    | object | 🗙        | Add additional [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) props |
-| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
+| noIcon           | bool   | 🗙        | Disable the icon for type classes |
+| transition       | node   | 🗙        | Uses [MUI Slide](https://material-ui-next.com/api/slide/) by default (`<Slide direction='up' />`).  |
 
 ### Example
 ```jsx
