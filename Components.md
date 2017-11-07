@@ -74,7 +74,7 @@ class DashboardEx extends Component {
 
 ## Dialog
 **`1.1.1`**
-Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dialog/) component that is branded to CSU.
+Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dialogs/) component that is branded to CSU.
 
 | Prop             | Type   | Required  | Description  |
 |------------------|:------:|:---------:|--------------|
@@ -82,8 +82,8 @@ Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dial
 | onRequestClose   | func   | ✓        | Function passthrough for [MUI Dialog](https://material-ui-next.com/demos/dialog/) to close the dialog when a close request is sent |
 | title            | string | 🗙        | Title of the dialog |
 | open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
-| dialogActions    | node   | 🗙        | Dialog Actions for [MUI Dialog](https://material-ui-next.com/demos/dialog/) |
-| muiDialogProps   | object | 🗙        | Add [MUI Dialog](https://material-ui-next.com/demos/dialog/) props |
+| dialogActions    | node   | 🗙        | Dialog Actions for [MUI Dialog](https://material-ui-next.com/demos/dialogs/) |
+| muiDialogProps   | object | 🗙        | Add additional [MUI Dialog](https://material-ui-next.com/demos/dialogs/) props |
 
 ### Example
 ```jsx
@@ -162,6 +162,35 @@ class LoginEx extends Component {
 [Go to top]
 
 ## Snackbar
+**`1.1.1`**
+Snackbar is an extension of the [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) component. This component is essentially wrapper with some quick customizations.
+
+| Prop             | Type   | Required  | Description  |
+|------------------|:------:|:---------:|--------------|
+| classes          | object | ✓        | Required styling for the component. Handled by `withStyles` from MUI within the class. |
+| onRequestClose   | func   | ✓        | Function passthrough for [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) to close the snackbar when a close request is sent |
+| message          | string | ✓        | Message to be displayed in the snackbar |
+| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
+| type             | oneOf  | 🗙        | `['default', 'error', 'success', 'info', 'warning']` Controls the default look and feel of the snackbar for some common message types |
+| autoHideDuration | number | 🗙        | Length of time in miliseconds it takes to automatically close the snackbar. A value of `0` will disable the autohide. Default: `6e3` |
+| snackbarProps    | object | 🗙        | Add additional [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) props |
+| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
+
+### Example
+```jsx
+import React, {Component} from 'react';
+import {Login} from 'ricro-app-template';
+
+class LoginEx extends Component {
+  render() {
+    return (
+      <Login height='64px'/>
+    );
+  }
+}
+```
+[Go to top]
+
 ## UserAccountSettings
 
 # Core Components
