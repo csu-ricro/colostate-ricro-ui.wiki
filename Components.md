@@ -231,6 +231,45 @@ class SnackbarEx extends Component {
 ***
 
 ## UserAccountSettings
+**`1.1.1`**
+UserAccountSettings is a custom [Dialog](#dialog) for the user to view their account information such as their CSU ID, eID, and their associated roles. It activated by a [MUI ListItem](https://material-ui-next.com/api/list-item/).
+
+| Prop        | Type   | Required | Description  |
+|-------------|:------:|:--------:|--------------|
+| classes     | object | ✓       | Required styling for the component. Handled by withStyles from MUI within the class. |
+| user        | object | ✓       | User object obtained from the API. Exact key-value pairs can be found in [[Configuration]]. |
+| dialogProps | object | 🗙       | Prop passthrough for customizing the internal [Dialog](#dialog) |
+
+### Example
+```jsx
+import React, {Component} from 'react';
+import Menu from 'material-ui/Menu';
+import {UserAccountSettings} from 'ricro-app-template';
+
+class AccountEx extends Component {
+  state = {
+    menuOpen: false,
+    menuAnchor: null,
+  }
+  handleRequestClose = () => {
+    this.setState({menuOpen: false,});
+  };
+  render() {
+    return (
+      <Menu
+        id='account-menu'
+        anchorEl={this.state.menuAnchor}
+        open={this.state.menuOpen}
+        onRequestClose={this.handleRequestClose}
+        >
+        <UserAccountSettings user={this.props.user}/>
+      </Menu>
+    );
+  }
+}
+```
+[Go to top]
+***
 
 # Core Components
 Core components are not exported when published to NPM but are required for some of the library components.
