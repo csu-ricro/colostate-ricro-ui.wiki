@@ -11,7 +11,7 @@ App is the main entry point for the template. This contains the Redux provider a
 |------------------|:------:|:---------:|--------------|
 | config           | object | ✓        | Config is imported from config.json. See [[Configuration]] for required and optional values. |
 | reducers         | func   | 🗙        | This will allow for adding custom reducers to the Redux provider |
-| reduxMiddleware  | func   | 🗙        | Customize the Redux Middleware options |
+| reduxMiddleware  | func   | 🗙        | Customize the Redux Middleware options. Must be set to beable to view the Redux store in Redux Dev Tools. |
 | theme            | object | 🗙        | Override the default theme. See [[Configuration]] for required object chains |
 | header           | node   | 🗙        | Overrides the default header with another Node object |
 | noGutters        | bool   | 🗙        | Removes all padding from mainContent |
