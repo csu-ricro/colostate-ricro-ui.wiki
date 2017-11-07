@@ -144,7 +144,7 @@ Login is an extension of the [MUI List](https://material-ui-next.com/demos/lists
 | api              | object | ✓        | API object containing auth location and API location |
 | autoLogin        | bool   | 🗙        | Automatically prompt the user to login to Shibboleth if they aren't. This will redirect them to the Shibboleth login if no Shibboleth session exists |
 | user             | object | 🗙        | User object retrieved from the API. |
-| height           | string | 🗙        | Overrides the height of the container the Login component. The string must match the expression `/^[0-9]+(em|ex|ch|rem|vw|vh|vmin|vmax|%|cm|mm|in|px|pt|pc)$/g`. Default: `null` |
+| height           | string | 🗙        | Overrides the height of the container the Login component. The string must match the expression _/^[0-9]+(em&#124;ex&#124;ch&#124;rem&#124;vw&#124;vh&#124;vmin&#124;vmax&#124;%&#124;cm&#124;mm&#124;in&#124;px&#124;pt&#124;pc)$/g_. Default: `null` |
 
 ### Example
 ```jsx
