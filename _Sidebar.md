@@ -1,7 +1,15 @@
-[[Home]]  
-[[Components]]
-- [App](https://github.com/dlennox24/ricro-app-template/wiki/Components#app)
-- [Dashboard](https://github.com/dlennox24/ricro-app-template/wiki/Components#dashboard)
-- [Dialog](https://github.com/dlennox24/ricro-app-template/wiki/Components#dialog)
-- [LoadMore](https://github.com/dlennox24/ricro-app-template/wiki/Components#loadmore-construction)
-- [Login](https://github.com/dlennox24/ricro-app-template/wiki/Components#login)
+* [[Home]]  
+* [[Components]]
+  + [Library](https://github.com/dlennox24/ricro-app-template/wiki/Components#library-components)
+    - [App](https://github.com/dlennox24/ricro-app-template/wiki/Components#app)
+    - [Dashboard](https://github.com/dlennox24/ricro-app-template/wiki/Components#dashboard)
+    - [Dialog](https://github.com/dlennox24/ricro-app-template/wiki/Components#dialog)
+    - [LoadMore](https://github.com/dlennox24/ricro-app-template/wiki/Components#loadmore-construction)
+    - [Login](https://github.com/dlennox24/ricro-app-template/wiki/Components#login)
+    - [Snackbar](https://github.com/dlennox24/ricro-app-template/wiki/Components#snackbar)
+    - [UserAccountSettings](https://github.com/dlennox24/ricro-app-template/wiki/Components#UserAccountSettings)
+  + [Core](https://github.com/dlennox24/ricro-app-template/wiki/Components#core-components)
+    - [AppTemplate](https://github.com/dlennox24/ricro-app-template/wiki/Components#apptemplate)
+    - [Footer](https://github.com/dlennox24/ricro-app-template/wiki/Components#footer)
+    - [Header](https://github.com/dlennox24/ricro-app-template/wiki/Components#header)
+    - [CsuSvgUnitLogo](https://github.com/dlennox24/ricro-app-template/wiki/Components$csusvgunitlogo)
