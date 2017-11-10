@@ -80,12 +80,13 @@ Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dial
 
 | Prop             | Type   | Required  | Description  |
 |------------------|:------:|:---------:|--------------|
-| classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
+| classes          | object | ✓        | Required styling for the component. Handled by `withStyles()` from MUI within the class. |
+| fullScreen       | bool   | ✓        | Required fullscreening the component on a mobile device. Handled by `withMobileDialog()` from MUI within the class. |
 | onRequestClose   | func   | ✓        | Function passthrough for [MUI Dialog](https://material-ui-next.com/demos/dialog/) to close the dialog when a close request is sent |
 | title            | string | 🗙        | Title of the dialog |
 | open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
 | dialogActions    | node   | 🗙        | Dialog Actions for [MUI Dialog](https://material-ui-next.com/demos/dialogs/) |
-| muiDialogProps   | object | 🗙        | Add additional [MUI Dialog](https://material-ui-next.com/demos/dialogs/) props |
+| dialogProps      | object | 🗙        | Add additional [MUI Dialog](https://material-ui-next.com/demos/dialogs/) props |
 
 ### Example
 ```jsx
