@@ -167,62 +167,74 @@ class LoginEx extends Component {
 ***
 
 ## Snackbar
-**`1.1.1`**
+**`1.2.0`**
 Snackbar is an extension of the [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) component. This component is essentially wrapper with some quick customizations.
 
 | Prop             | Type   | Required  | Description  |
 |------------------|:------:|:---------:|--------------|
 | classes          | object | ✓        | Required styling for the component. Handled by `withStyles` from MUI within the class. |
+| state            | object | ✓        | State object of the Snackbar passed from the parent. Must have non-null keys `open` and `transition` |
+| children         | string | ✓        | Message to be displayed in the snackbar |
 | onRequestClose   | func   | ✓        | Function passthrough for [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) to close the snackbar when a close request is sent |
-| message          | string | ✓        | Message to be displayed in the snackbar |
-| open             | node   | 🗙        | Specifies if the Dialog should be open onload. Default: `false` |
 | type             | oneOf  | 🗙        | `['default', 'error', 'success', 'info', 'warning']` Controls the default look and feel of the snackbar for some common message types |
-| autoHideDuration | number | 🗙        | Length of time in milliseconds it takes to automatically close the snackbar. A value of `0` will disable the autohide. Default: `6e3` |
 | snackbarProps    | object | 🗙        | Add additional [MUI Snackbar](https://material-ui-next.com/demos/snackbars/) props |
 | noIcon           | bool   | 🗙        | Disable the icon for type classes |
-| transition       | node   | 🗙        | Uses [MUI Slide](https://material-ui-next.com/api/slide/) by default (`<Slide direction='up' />`). If `slideProps` is set then it will apply those props to MUI's `<Slide/>` and ignore this prop. |
-| slideProps       | object | 🗙        | Props for [MUI Slide](https://material-ui-next.com/api/slide/). If this is set then MUI's `<Slide/>` is used for the transition and the `transition` prop is ignored. |
 
 ### Example
 ```jsx
 import React, {Component} from 'react';
+import ReactDOM from 'react-dom';
 import Button from 'material-ui/Button';
-import {Snackbar as CsuSnackbar} from 'ricro-app-template';
+import App, {Snackbar, slideTransition} from 'ricro-app-template';
+import config from './config.json';
 
-class SnackbarEx extends Component {
+class SnackbarTest extends Component {
   state = {
-    snackbarsOpen: false,
+    snackbar: {
+      open: false,
+      transition: null,
+    }
+  };
+
+  handleClick = (transition, slideProps = {}) => () => {
+    this.setState({
+      snackbar: {
+        open: true,
+        transition: transition.bind(this, slideProps),
+      }
+    });
+  };
+
+  updateState = (key, value) => {
+    this.setState({
+      [key]: value,
+    });
   }
-  onRequestOpen = () => {
-    this.setState({snackbarOpen: true});
-  }
-  onRequestClose = () => {
-    this.setState({snackbarOpen: false});
-  }
+
   render() {
     return (
-      <div>
+      <App config={config}>
         <Button
-          onClick={this.onRequestOpen}
+          onClick={this.handleClick(slideTransition,{direction:'right'})}
           raised
           >
-          error
+          Open Snackbar
         </Button>
-        <CsuSnackbar
-          open={this.state.snackbarOpen}
-          message='Error snackbar'
-          onRequestClose={this.onRequestClose}
-          type='error'
-          autoHideDuration={3e3}
-          slideProps={{direction: 'left'}}
-          snackbarProps={{
-            anchorOrigin:{
-              vertical: 'bottom',
-              horizontal: 'right',
+          <Snackbar
+            state={this.state.snackbar}
+            type={'success'}
+            onRequestClose={this.updateState.bind(this, 'snackbar',{...this.state.snackbar,open:false})}
+            snackbarProps={{
+              autoHideDuration: 5e3,
+              anchorOrigin: {
+                vertical: 'top',
+                horizontal: 'left',
+              }
             }}
-          }
-          />
-      </div>
+            >
+            This is a snackbar with the type: success
+          </Snackbar>
+      </App>
     );
   }
 }
