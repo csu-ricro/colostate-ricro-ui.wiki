@@ -75,7 +75,7 @@ class DashboardEx extends Component {
 ***
 
 ## Dialog
-**`1.1.1`**
+**`1.2.0`**
 Dialog is a wrapper for the [MUI Dialog](https://material-ui-next.com/demos/dialogs/) component that is branded to CSU.
 
 | Prop             | Type   | Required  | Description  |
