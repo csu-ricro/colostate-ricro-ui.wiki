@@ -287,6 +287,7 @@ class AccountEx extends Component {
 ## UserAccountSettings
 **`1.2.1`**
 UserAccountSettings lets the user view what roles they have and what information the system has about them.
+
 | Prop             | Type   | Required  | Description  |
 |------------------|:------:|:---------:|--------------|
 | classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
