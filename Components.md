@@ -284,6 +284,40 @@ class AccountEx extends Component {
 [Go to top]
 ***
 
+## UserAccountSettings
+**`1.2.1`**
+UserAccountSettings lets the user view what roles they have and what information the system has about them.
+| Prop             | Type   | Required  | Description  |
+|------------------|:------:|:---------:|--------------|
+| classes          | object | ✓        | Required styling for the component. Handled by withStyles from MUI within the class. |
+| user             | object | ✓        | User object obtained from the API. Exact key-value pairs can be found in [[Configuration]]. |
+| dialogProps      | node   | 🗙        | Passthrough for props to dialog props. |
+
+### Example
+```jsx
+import React from 'react';
+import ReactDOM from 'react-dom';
+import UAS from './UserAccountSettings';
+
+const testUser = {
+  eId: "dlennox",
+  csuId: 830126214,
+  hrId: 254611,
+  ariesId: 11397072,
+  displayName: "Daniel Lennox",
+  firstName: "Daniel",
+  lastName: "Lennox",
+  nickname: "Daniel",
+  email: "daniel.lennox@colostate.edu",
+  loginTime: "2017-10-15T23:55:53.105Z",
+};
+
+const div = document.createElement('div');
+ReactDOM.render(<UAS user={testUser}/>, div);
+```
+[Go to top]
+***
+
 # Core Components
 Core components are not exported when published to NPM but are required for some of the library components.
 ## AppTemplate
