@@ -7,7 +7,7 @@
     - [LoadMore](https://github.com/dlennox24/ricro-app-template/wiki/Components#loadmore-construction)
     - [Login](https://github.com/dlennox24/ricro-app-template/wiki/Components#login)
     - [Snackbar](https://github.com/dlennox24/ricro-app-template/wiki/Components#snackbar)
-    - [UserAccountSettings](https://github.com/dlennox24/ricro-app-template/wiki/Components#UserAccountSettings)
+    - [UserAccountSettings](https://github.com/dlennox24/ricro-app-template/wiki/Components#useraccountsettings)
   + [Core](https://github.com/dlennox24/ricro-app-template/wiki/Components#core-components)
     - [AppTemplate](https://github.com/dlennox24/ricro-app-template/wiki/Components#apptemplate)
     - [Footer](https://github.com/dlennox24/ricro-app-template/wiki/Components#footer)
