@@ -287,6 +287,23 @@ class AccountEx extends Component {
 # Core Components
 Core components are not exported when published to NPM but are required for some of the library components.
 ## AppTemplate
+**`1.2.1`**
+AppTemplate 
+
+| Prop        | Type   | Required | Description  |
+|-------------|:------:|:--------:|--------------|
+| classes     | object | ✓       | Required styling for the component. Handled by withStyles from MUI within the class. |
+| config      | object | ✓       | Config is imported from config.json. See [[Configuration]] for required and optional values. |
+| dialogProps | object | 🗙       | Prop passthrough for customizing the internal [Dialog](#dialog) |
+
+### Example
+```jsx
+
+```
+[Go to top]
+***
+
 ## Footer
 ## Header
 ## CsuSvgUnitLogo
+## IeWarning
